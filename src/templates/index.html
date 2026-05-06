@@ -52,8 +52,19 @@
                                         <td class="p-2">{{ m.nim }}</td>
                                         <td class="p-2">{{ m.nama }}</td>
                                         <td class="p-2">{{ m.alamat }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-mhs-{{ m.nim }}')">✏️</button>
                                             <a href="/mhs/delete/{{ m.nim }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-mhs-{{ m.nim }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/mhs/edit/{{ m.nim }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ m.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ m.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-mhs-{{ m.nim }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -91,8 +102,19 @@
                                         <td class="p-2">{{ d.nip }}</td>
                                         <td class="p-2">{{ d.nama }}</td>
                                         <td class="p-2">{{ d.alamat }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-dosen-{{ d.nip }}')">✏️</button>
                                             <a href="/dosen/delete/{{ d.nip }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-dosen-{{ d.nip }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/dosen/edit/{{ d.nip }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ d.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ d.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-dosen-{{ d.nip }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -133,8 +155,20 @@
                                         <td class="p-2">{{ m.namamk }}</td>
                                         <td class="p-2">{{ m.sks }}</td>
                                         <td class="p-2">{{ m.semester }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-mkul-{{ m.kodemk }}')">✏️</button>
                                             <a href="/mkul/delete/{{ m.kodemk }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-mkul-{{ m.kodemk }}" class="hidden bg-gray-50">
+                                        <td colspan="5" class="p-2">
+                                            <form action="/mkul/edit/{{ m.kodemk }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="namamk" value="{{ m.namamk }}" class="border rounded px-2 py-1 text-sm w-24" required>
+                                                <input type="number" name="sks" value="{{ m.sks }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="semester" value="{{ m.semester }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-mkul-{{ m.kodemk }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -177,8 +211,21 @@
                                         <td class="p-2">{{ k.nip }}</td>
                                         <td class="p-2">{{ k.kodemk }}</td>
                                         <td class="p-2">{{ k.nilai }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-kuliah_pg-{{ k.id }}')">✏️</button>
                                             <a href="/kuliah_pg/delete/{{ k.id }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-kuliah_pg-{{ k.id }}" class="hidden bg-gray-50">
+                                        <td colspan="6" class="p-2">
+                                            <form action="/kuliah_pg/edit/{{ k.id }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nim" value="{{ k.nim }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="nip" value="{{ k.nip }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="kodemk" value="{{ k.kodemk }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="nilai" value="{{ k.nilai }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-kuliah_pg-{{ k.id }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -225,8 +272,19 @@
                                         <td class="p-2">{{ m.nim }}</td>
                                         <td class="p-2">{{ m.nama }}</td>
                                         <td class="p-2">{{ m.alamat }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_mhs-{{ m.nim }}')">✏️</button>
                                             <a href="/sql_mhs/delete/{{ m.nim }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_mhs-{{ m.nim }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/sql_mhs/edit/{{ m.nim }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ m.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ m.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_mhs-{{ m.nim }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -264,8 +322,19 @@
                                         <td class="p-2">{{ d.nip }}</td>
                                         <td class="p-2">{{ d.nama }}</td>
                                         <td class="p-2">{{ d.alamat }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_dosen-{{ d.nip }}')">✏️</button>
                                             <a href="/sql_dosen/delete/{{ d.nip }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_dosen-{{ d.nip }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/sql_dosen/edit/{{ d.nip }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ d.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ d.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_dosen-{{ d.nip }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -306,8 +375,20 @@
                                         <td class="p-2">{{ m.namamk }}</td>
                                         <td class="p-2">{{ m.sks }}</td>
                                         <td class="p-2">{{ m.semester }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_mkul-{{ m.kodemk }}')">✏️</button>
                                             <a href="/sql_mkul/delete/{{ m.kodemk }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_mkul-{{ m.kodemk }}" class="hidden bg-gray-50">
+                                        <td colspan="5" class="p-2">
+                                            <form action="/sql_mkul/edit/{{ m.kodemk }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="namamk" value="{{ m.namamk }}" class="border rounded px-2 py-1 text-sm w-24" required>
+                                                <input type="number" name="sks" value="{{ m.sks }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="semester" value="{{ m.semester }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_mkul-{{ m.kodemk }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -350,8 +431,21 @@
                                         <td class="p-2">{{ k.nip }}</td>
                                         <td class="p-2">{{ k.kodemk }}</td>
                                         <td class="p-2">{{ k.nilai }}</td>
-                                        <td class="p-2">
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_kuliah-{{ k.id }}')">✏️</button>
                                             <a href="/kuliah/delete/{{ k.id }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_kuliah-{{ k.id }}" class="hidden bg-gray-50">
+                                        <td colspan="6" class="p-2">
+                                            <form action="/kuliah/edit/{{ k.id }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nim" value="{{ k.nim }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="nip" value="{{ k.nip }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="kodemk" value="{{ k.kodemk }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="nilai" value="{{ k.nilai }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_kuliah-{{ k.id }}')">Cancel</button>
+                                            </form>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -380,6 +474,12 @@
                 postgresSection.classList.add('hidden');
                 sqlserverSection.classList.remove('hidden');
             }
+        }
+
+        function toggleEditForm(formId) {
+            const row = document.getElementById(formId);
+            if (!row) return;
+            row.classList.toggle('hidden');
         }
 
         // Default postgres

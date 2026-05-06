@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komter - Akademik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Data Akademik</h1>
+            <div class="flex gap-2">
+                <button onclick="toggleSection('postgres')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium">PostgreSQL</button>
+                <button onclick="toggleSection('sqlserver')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium">SQL Server</button>
+            </div>
+        </div>
+
+        <!-- PostgreSQL Section -->
+        <div id="postgres-section" class="space-y-6">
+            <!-- PostgreSQL Toggle -->
+            <div class="bg-blue-100 border-l-4 border-blue-500 p-3 rounded">
+                <span class="font-bold text-blue-700">PostgreSQL (100.85.34.124:5432)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Mhs PostgreSQL -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Mahasiswa</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/mhs/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nim" placeholder="NIM" class="border rounded px-2 py-1 text-sm w-20" required>
+                            <input type="text" name="nama" placeholder="Nama" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <input type="text" name="alamat" placeholder="Alamat" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">NIM</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">Alamat</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in mhs %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ m.nim }}</td>
+                                        <td class="p-2">{{ m.nama }}</td>
+                                        <td class="p-2">{{ m.alamat }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-mhs-{{ m.nim }}')">✏️</button>
+                                            <a href="/mhs/delete/{{ m.nim }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-mhs-{{ m.nim }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/mhs/edit/{{ m.nim }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ m.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ m.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-mhs-{{ m.nim }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dosen PostgreSQL -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Dosen</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/dosen/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nip" placeholder="NIP" class="border rounded px-2 py-1 text-sm w-20" required>
+                            <input type="text" name="nama" placeholder="Nama" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <input type="text" name="alamat" placeholder="Alamat" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">NIP</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">Alamat</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for d in dosen %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ d.nip }}</td>
+                                        <td class="p-2">{{ d.nama }}</td>
+                                        <td class="p-2">{{ d.alamat }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-dosen-{{ d.nip }}')">✏️</button>
+                                            <a href="/dosen/delete/{{ d.nip }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-dosen-{{ d.nip }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/dosen/edit/{{ d.nip }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ d.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ d.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-dosen-{{ d.nip }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mkul PostgreSQL -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Mata Kuliah</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/mkul/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="kodemk" placeholder="Kode" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="namamk" placeholder="Nama MK" class="border rounded px-2 py-1 text-sm w-24" required>
+                            <input type="number" name="sks" placeholder="SKS" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <input type="number" name="semester" placeholder="Sem" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">Kode</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">SKS</th>
+                                        <th class="text-left p-2">Sem</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in mkul %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ m.kodemk }}</td>
+                                        <td class="p-2">{{ m.namamk }}</td>
+                                        <td class="p-2">{{ m.sks }}</td>
+                                        <td class="p-2">{{ m.semester }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-mkul-{{ m.kodemk }}')">✏️</button>
+                                            <a href="/mkul/delete/{{ m.kodemk }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-mkul-{{ m.kodemk }}" class="hidden bg-gray-50">
+                                        <td colspan="5" class="p-2">
+                                            <form action="/mkul/edit/{{ m.kodemk }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="namamk" value="{{ m.namamk }}" class="border rounded px-2 py-1 text-sm w-24" required>
+                                                <input type="number" name="sks" value="{{ m.sks }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="semester" value="{{ m.semester }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-mkul-{{ m.kodemk }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuliah PostgreSQL -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Kuliah</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/kuliah_pg/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nim" placeholder="NIM" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="nip" placeholder="NIP" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="kodemk" placeholder="MK" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <input type="number" name="nilai" placeholder="Nilai" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">ID</th>
+                                        <th class="text-left p-2">NIM</th>
+                                        <th class="text-left p-2">NIP</th>
+                                        <th class="text-left p-2">MK</th>
+                                        <th class="text-left p-2">Nilai</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for k in kuliah_pg %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ k.id }}</td>
+                                        <td class="p-2">{{ k.nim }}</td>
+                                        <td class="p-2">{{ k.nip }}</td>
+                                        <td class="p-2">{{ k.kodemk }}</td>
+                                        <td class="p-2">{{ k.nilai }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-kuliah_pg-{{ k.id }}')">✏️</button>
+                                            <a href="/kuliah_pg/delete/{{ k.id }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-kuliah_pg-{{ k.id }}" class="hidden bg-gray-50">
+                                        <td colspan="6" class="p-2">
+                                            <form action="/kuliah_pg/edit/{{ k.id }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nim" value="{{ k.nim }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="nip" value="{{ k.nip }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="kodemk" value="{{ k.kodemk }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="nilai" value="{{ k.nilai }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-kuliah_pg-{{ k.id }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SQL Server Section -->
+        <div id="sqlserver-section" class="space-y-6 hidden">
+            <div class="bg-green-100 border-l-4 border-green-500 p-3 rounded">
+                <span class="font-bold text-green-700">SQL Server (100.68.247.19:1433)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Mhs SQL Server -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Mahasiswa</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/sql_mhs/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nim" placeholder="NIM" class="border rounded px-2 py-1 text-sm w-20" required>
+                            <input type="text" name="nama" placeholder="Nama" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <input type="text" name="alamat" placeholder="Alamat" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">NIM</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">Alamat</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in sql_mhs %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ m.nim }}</td>
+                                        <td class="p-2">{{ m.nama }}</td>
+                                        <td class="p-2">{{ m.alamat }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_mhs-{{ m.nim }}')">✏️</button>
+                                            <a href="/sql_mhs/delete/{{ m.nim }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_mhs-{{ m.nim }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/sql_mhs/edit/{{ m.nim }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ m.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ m.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_mhs-{{ m.nim }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dosen SQL Server -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Dosen</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/sql_dosen/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nip" placeholder="NIP" class="border rounded px-2 py-1 text-sm w-20" required>
+                            <input type="text" name="nama" placeholder="Nama" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <input type="text" name="alamat" placeholder="Alamat" class="border rounded px-2 py-1 text-sm w-28" required>
+                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">NIP</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">Alamat</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for d in sql_dosen %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ d.nip }}</td>
+                                        <td class="p-2">{{ d.nama }}</td>
+                                        <td class="p-2">{{ d.alamat }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_dosen-{{ d.nip }}')">✏️</button>
+                                            <a href="/sql_dosen/delete/{{ d.nip }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_dosen-{{ d.nip }}" class="hidden bg-gray-50">
+                                        <td colspan="4" class="p-2">
+                                            <form action="/sql_dosen/edit/{{ d.nip }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nama" value="{{ d.nama }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <input type="text" name="alamat" value="{{ d.alamat }}" class="border rounded px-2 py-1 text-sm w-28" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_dosen-{{ d.nip }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mkul SQL Server -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Mata Kuliah</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/sql_mkul/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="kodemk" placeholder="Kode" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="namamk" placeholder="Nama MK" class="border rounded px-2 py-1 text-sm w-24" required>
+                            <input type="number" name="sks" placeholder="SKS" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <input type="number" name="semester" placeholder="Sem" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">Kode</th>
+                                        <th class="text-left p-2">Nama</th>
+                                        <th class="text-left p-2">SKS</th>
+                                        <th class="text-left p-2">Sem</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for m in sql_mkul %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ m.kodemk }}</td>
+                                        <td class="p-2">{{ m.namamk }}</td>
+                                        <td class="p-2">{{ m.sks }}</td>
+                                        <td class="p-2">{{ m.semester }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_mkul-{{ m.kodemk }}')">✏️</button>
+                                            <a href="/sql_mkul/delete/{{ m.kodemk }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_mkul-{{ m.kodemk }}" class="hidden bg-gray-50">
+                                        <td colspan="5" class="p-2">
+                                            <form action="/sql_mkul/edit/{{ m.kodemk }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="namamk" value="{{ m.namamk }}" class="border rounded px-2 py-1 text-sm w-24" required>
+                                                <input type="number" name="sks" value="{{ m.sks }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="semester" value="{{ m.semester }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_mkul-{{ m.kodemk }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuliah SQL Server -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
+                        <h3 class="font-bold text-gray-700">Kuliah</h3>
+                    </div>
+                    <div class="p-4">
+                        <form action="/kuliah/add" method="POST" class="mb-3 flex gap-2 flex-wrap">
+                            <input type="text" name="nim" placeholder="NIM" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="nip" placeholder="NIP" class="border rounded px-2 py-1 text-sm w-16" required>
+                            <input type="text" name="kodemk" placeholder="MK" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <input type="number" name="nilai" placeholder="Nilai" class="border rounded px-2 py-1 text-sm w-12" required>
+                            <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Add</button>
+                        </form>
+                        <div class="overflow-x-auto max-h-48 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100 sticky top-0">
+                                    <tr>
+                                        <th class="text-left p-2">ID</th>
+                                        <th class="text-left p-2">NIM</th>
+                                        <th class="text-left p-2">NIP</th>
+                                        <th class="text-left p-2">MK</th>
+                                        <th class="text-left p-2">Nilai</th>
+                                        <th class="text-left p-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for k in sql_kuliah %}
+                                    <tr class="border-t hover:bg-gray-50">
+                                        <td class="p-2">{{ k.id }}</td>
+                                        <td class="p-2">{{ k.nim }}</td>
+                                        <td class="p-2">{{ k.nip }}</td>
+                                        <td class="p-2">{{ k.kodemk }}</td>
+                                        <td class="p-2">{{ k.nilai }}</td>
+                                        <td class="p-2 flex gap-2 items-center">
+                                            <button type="button" class="text-blue-500 hover:text-blue-700 text-xs" onclick="toggleEditForm('edit-sql_kuliah-{{ k.id }}')">✏️</button>
+                                            <a href="/kuliah/delete/{{ k.id }}" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Hapus?')">🗑️</a>
+                                        </td>
+                                    </tr>
+                                    <tr id="edit-sql_kuliah-{{ k.id }}" class="hidden bg-gray-50">
+                                        <td colspan="6" class="p-2">
+                                            <form action="/kuliah/edit/{{ k.id }}" method="POST" class="flex gap-2 flex-wrap items-center">
+                                                <input type="text" name="nim" value="{{ k.nim }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="nip" value="{{ k.nip }}" class="border rounded px-2 py-1 text-sm w-16" required>
+                                                <input type="text" name="kodemk" value="{{ k.kodemk }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <input type="number" name="nilai" value="{{ k.nilai }}" class="border rounded px-2 py-1 text-sm w-12" required>
+                                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm">Save</button>
+                                                <button type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm" onclick="toggleEditForm('edit-sql_kuliah-{{ k.id }}')">Cancel</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 'postgres';
+
+        function toggleSection(section) {
+            const postgresSection = document.getElementById('postgres-section');
+            const sqlserverSection = document.getElementById('sqlserver-section');
+            
+            currentSection = section;
+            
+            if (section === 'postgres') {
+                postgresSection.classList.remove('hidden');
+                sqlserverSection.classList.add('hidden');
+            } else {
+                postgresSection.classList.add('hidden');
+                sqlserverSection.classList.remove('hidden');
+            }
+        }
+
+        function toggleEditForm(formId) {
+            const row = document.getElementById(formId);
+            if (!row) return;
+            row.classList.toggle('hidden');
+        }
+
+        // Default postgres
+        toggleSection('postgres');
+    </script>
+</body>
+</html>

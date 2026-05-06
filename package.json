@@ -1,0 +1,18 @@
+{
+  "name": "komter",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "flask run --app src/app.py run",
+    "build:css": "npx tailwindcss -i ./src/styles.css -o ./src/static/styles.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.4",
+    "tailwindcss": "^4.2.4"
+  }
+}
